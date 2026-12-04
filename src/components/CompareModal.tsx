@@ -92,12 +92,12 @@ export function CompareModal({ open, comparePair, onChangePair, onClose }: Compa
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-2 sm:p-4 bg-slate-950/80 backdrop-blur-md"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-slate-900/95 border border-white/15 shadow-2xl p-6 sm:p-8 animate-scaleIn">
+      <div className="relative w-full max-w-4xl max-h-[92dvh] overflow-y-auto overscroll-contain rounded-2xl sm:rounded-3xl bg-slate-900/95 border border-white/15 shadow-2xl p-4 sm:p-8 animate-scaleIn">
         <div className="flex items-center justify-between gap-4 mb-6">
           <div>
             <h3 className="text-xl sm:text-2xl font-extrabold text-white">
@@ -170,8 +170,8 @@ export function CompareModal({ open, comparePair, onChangePair, onClose }: Compa
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4 mb-6">
-          <div className="relative h-64 w-full">
+        <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-3 sm:p-4 mb-5 sm:mb-6">
+          <div className="relative h-60 sm:h-64 w-full">
             <canvas ref={canvasRef} />
           </div>
         </div>
@@ -180,15 +180,15 @@ export function CompareModal({ open, comparePair, onChangePair, onClose }: Compa
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-white/10 bg-slate-950/60 text-[11px] uppercase tracking-wider text-slate-400">
-                  <th className="py-3 px-4">Type</th>
-                  <th className="py-3 px-4 text-right text-amber-300">
-                    {entityA.countryFlag} {entityA.name} ({formatCompact(entityA.pop)})
+                <tr className="border-b border-white/10 bg-slate-950/60 text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400">
+                  <th className="py-2.5 sm:py-3 px-2.5 sm:px-4">Type</th>
+                  <th className="py-2.5 sm:py-3 px-2 sm:px-4 text-right text-amber-300 max-w-[100px] sm:max-w-none truncate">
+                    {entityA.countryFlag} {entityA.name}
                   </th>
-                  <th className="py-3 px-4 text-right text-indigo-300">
-                    {entityB.countryFlag} {entityB.name} ({formatCompact(entityB.pop)})
+                  <th className="py-2.5 sm:py-3 px-2 sm:px-4 text-right text-indigo-300 max-w-[100px] sm:max-w-none truncate">
+                    {entityB.countryFlag} {entityB.name}
                   </th>
-                  <th className="py-3 px-4 text-right">Diff (A − B)</th>
+                  <th className="py-2.5 sm:py-3 px-2.5 sm:px-4 text-right">Diff</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/[0.06]">
@@ -203,10 +203,10 @@ export function CompareModal({ open, comparePair, onChangePair, onClose }: Compa
                         : 'text-slate-400';
                   return (
                     <tr key={f.id} className="hover:bg-white/[0.03]">
-                      <td className="py-2.5 px-4">
-                        <span className="inline-flex items-center gap-2 font-semibold text-white">
+                      <td className="py-2.5 px-2.5 sm:px-4">
+                        <span className="inline-flex items-center gap-1.5 sm:gap-2 font-semibold text-white">
                           <span
-                            className="w-3 h-3 rounded-full border border-white/25"
+                            className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full border border-white/25 shrink-0"
                             style={{ backgroundColor: f.color }}
                           />
                           {f.code}{' '}
@@ -215,15 +215,15 @@ export function CompareModal({ open, comparePair, onChangePair, onClose }: Compa
                           </span>
                         </span>
                       </td>
-                      <td className="py-2.5 px-4 text-right tabular-nums">
+                      <td className="py-2.5 px-2 sm:px-4 text-right tabular-nums">
                         <div className="font-bold text-white">{entityA.fitz[i].toFixed(1)}%</div>
-                        <div className="text-[11px] text-slate-400">{formatCompact(entityA.abs[i])}</div>
+                        <div className="text-[10px] sm:text-[11px] text-slate-400">{formatCompact(entityA.abs[i])}</div>
                       </td>
-                      <td className="py-2.5 px-4 text-right tabular-nums">
+                      <td className="py-2.5 px-2 sm:px-4 text-right tabular-nums">
                         <div className="font-bold text-white">{entityB.fitz[i].toFixed(1)}%</div>
-                        <div className="text-[11px] text-slate-400">{formatCompact(entityB.abs[i])}</div>
+                        <div className="text-[10px] sm:text-[11px] text-slate-400">{formatCompact(entityB.abs[i])}</div>
                       </td>
-                      <td className={`py-2.5 px-4 text-right font-bold tabular-nums ${diffColor}`}>
+                      <td className={`py-2.5 px-2.5 sm:px-4 text-right font-bold tabular-nums ${diffColor}`}>
                         {sign}
                         {diffPct.toFixed(1)} pp
                       </td>

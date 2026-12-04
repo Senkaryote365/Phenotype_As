@@ -43,6 +43,8 @@ export function RegionalChart({ country, chartMode }: RegionalChartProps) {
       borderRadius: 4,
     }));
 
+    const isMobile = window.innerWidth < 640;
+
     chartRef.current?.destroy();
     chartRef.current = new Chart(ctx, {
       type: 'bar',
@@ -59,11 +61,12 @@ export function RegionalChart({ country, chartMode }: RegionalChartProps) {
             position: 'bottom',
             labels: {
               color: '#cbd5e1',
-              boxWidth: 10,
-              boxHeight: 10,
+              boxWidth: isMobile ? 8 : 10,
+              boxHeight: isMobile ? 8 : 10,
+              padding: isMobile ? 8 : 12,
               usePointStyle: true,
               pointStyle: 'circle',
-              font: { family: 'Inter', size: 11 },
+              font: { family: 'Inter', size: isMobile ? 10 : 11 },
             },
           },
           tooltip: {
@@ -87,7 +90,13 @@ export function RegionalChart({ country, chartMode }: RegionalChartProps) {
           x: {
             stacked: true,
             grid: { display: false },
-            ticks: { color: '#94a3b8', font: { family: 'Inter', size: 11, weight: 500 } },
+            ticks: {
+              color: '#94a3b8',
+              autoSkip: false,
+              maxRotation: isMobile ? 35 : 0,
+              minRotation: 0,
+              font: { family: 'Inter', size: isMobile ? 10 : 11, weight: 500 },
+            },
           },
           y: {
             stacked: true,
@@ -95,7 +104,7 @@ export function RegionalChart({ country, chartMode }: RegionalChartProps) {
             grid: { color: 'rgba(255,255,255,0.06)' },
             ticks: {
               color: '#94a3b8',
-              font: { family: 'Inter', size: 11 },
+              font: { family: 'Inter', size: isMobile ? 10 : 11 },
               callback: (v) => (chartMode === 'pct' ? `${v}%` : `${v}M`),
             },
           },
@@ -110,7 +119,7 @@ export function RegionalChart({ country, chartMode }: RegionalChartProps) {
   }, [country, chartMode]);
 
   return (
-    <div className="relative h-64 sm:h-72 w-full">
+    <div className="relative h-72 sm:h-80 w-full">
       <canvas ref={canvasRef} />
     </div>
   );

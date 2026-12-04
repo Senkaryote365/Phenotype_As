@@ -267,12 +267,12 @@ export function FitzpatrickAtlas() {
       </div>
 
       {/* Top Navigation / Header */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/75 backdrop-blur-2xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <div className="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400/25 via-orange-500/20 to-amber-900/30 border border-white/15 shadow-lg shadow-amber-900/20 overflow-hidden shrink-0">
-                <div className="grid grid-cols-3 gap-0.5 w-6 h-6 rounded-md overflow-hidden">
+      <header className="relative md:sticky md:top-0 z-40 border-b border-white/10 bg-slate-950/80 backdrop-blur-2xl">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 sm:py-4">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 sm:gap-4">
+            <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
+              <div className="relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-amber-400/25 via-orange-500/20 to-amber-900/30 border border-white/15 shadow-lg shadow-amber-900/20 overflow-hidden shrink-0">
+                <div className="grid grid-cols-3 gap-0.5 w-5 h-5 sm:w-6 sm:h-6 rounded-md overflow-hidden">
                   <span className="bg-fitz1" />
                   <span className="bg-fitz2" />
                   <span className="bg-fitz3" />
@@ -281,60 +281,62 @@ export function FitzpatrickAtlas() {
                   <span className="bg-fitz6" />
                 </div>
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-lg sm:text-xl font-bold tracking-tight bg-gradient-to-r from-white via-amber-100 to-amber-300 bg-clip-text text-transparent">
+                  <h1 className="text-base sm:text-xl font-bold tracking-tight bg-gradient-to-r from-white via-amber-100 to-amber-300 bg-clip-text text-transparent truncate">
                     {country.flag} {country.name} Fitzpatrick Phototype Atlas
                   </h1>
-                  <span className="px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/25">
+                  <span className="px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/25 shrink-0">
                     2026 Est.
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-400">
+                <p className="hidden sm:block text-xs sm:text-sm text-slate-400">
                   State &amp; Province Population Distribution Across Fitzpatrick Skin Types I–VI
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 flex-wrap">
+            <div className="grid grid-cols-3 sm:flex items-center gap-2 sm:gap-2.5">
               <button
                 type="button"
                 onClick={() => setCompareOpen(true)}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-200 transition-all duration-200 shadow-sm hover:shadow-amber-500/10 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-medium bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-200 transition-all duration-200 shadow-sm hover:shadow-amber-500/10 cursor-pointer"
               >
-                <svg className="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
                 </svg>
-                <span>Compare</span>
+                <span className="truncate">Compare</span>
               </button>
 
               <button
                 type="button"
                 onClick={exportCSV}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-200 transition-all duration-200 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-medium bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-200 transition-all duration-200 cursor-pointer"
               >
-                <svg className="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
                 </svg>
-                <span>Export CSV</span>
+                <span className="truncate">CSV</span>
+                <span className="hidden sm:inline">Export</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setMethodologyOpen(true)}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 transition-all duration-200 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-medium bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 transition-all duration-200 cursor-pointer"
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <span>Methodology</span>
+                <span className="truncate">Info</span>
+                <span className="hidden sm:inline">/ Method</span>
               </button>
             </div>
           </div>
 
           {/* Interactive Country Switcher Bar */}
           <div
-            className="mt-3.5 pt-3 border-t border-white/10 flex items-center gap-2 overflow-x-auto pb-0.5"
+            className="mt-3 pt-2.5 border-t border-white/10 flex items-center gap-2 overflow-x-auto no-scrollbar snap-x pb-0.5"
             role="tablist"
             aria-label="Select Country"
           >
@@ -347,7 +349,7 @@ export function FitzpatrickAtlas() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => switchCountry(c.key)}
-                  className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-200 cursor-pointer ${
+                  className={`snap-start shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 min-h-[38px] rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-200 cursor-pointer ${
                     isActive
                       ? 'bg-amber-500/20 text-amber-200 border-amber-400/40 shadow-md shadow-amber-500/10'
                       : 'bg-white/[0.04] text-slate-300 border-white/10 hover:bg-white/[0.1] hover:text-white'
@@ -370,29 +372,29 @@ export function FitzpatrickAtlas() {
       </header>
 
       {/* Main Dashboard Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <main className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8">
         {/* Hero National Overview Banner */}
-        <section className="relative rounded-3xl bg-gradient-to-br from-white/[0.07] via-white/[0.03] to-transparent border border-white/15 p-6 sm:p-8 backdrop-blur-2xl shadow-2xl shadow-black/40 overflow-hidden animate-fadeUp">
+        <section className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-white/[0.07] via-white/[0.03] to-transparent border border-white/15 p-4 sm:p-8 backdrop-blur-2xl shadow-2xl shadow-black/40 overflow-hidden animate-fadeUp">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-7">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-5 sm:mb-7">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/20 text-emerald-300 text-xs font-medium mb-3">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/20 text-emerald-300 text-[11px] sm:text-xs font-medium mb-2.5 sm:mb-3">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
                 <span>{country.badgeText}</span>
               </div>
-              <div className="flex items-baseline gap-3 flex-wrap">
-                <span className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white tabular-nums">
+              <div className="flex items-baseline gap-2.5 sm:gap-3 flex-wrap">
+                <span className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white tabular-nums">
                   {formatNumber(animatedTotalPop)}
                 </span>
-                <span className="text-sm sm:text-base font-medium text-slate-400">
+                <span className="text-xs sm:text-base font-medium text-slate-400">
                   estimated residents (2026)
                 </span>
               </div>
             </div>
 
             <div className="flex items-center gap-3 flex-wrap">
-              <div className="px-4 py-2.5 rounded-2xl bg-slate-900/60 border border-white/10 text-xs text-slate-300">
+              <div className="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-slate-900/60 border border-white/10 text-xs text-slate-300">
                 <span className="text-slate-400">Dominant National Types:</span>
                 <span className="font-semibold text-amber-200 ml-1">{dominantText}</span>
               </div>
@@ -400,10 +402,10 @@ export function FitzpatrickAtlas() {
           </div>
 
           {/* Interactive National Stacked Distribution Bar */}
-          <div className="space-y-2.5 mb-7">
-            <div className="flex items-center justify-between text-xs text-slate-400 flex-wrap gap-2">
+          <div className="space-y-2 mb-5 sm:mb-7">
+            <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400 flex-wrap gap-1.5">
               <span className="font-medium text-slate-300">
-                National Fitzpatrick Spectrum (Click any tile below to sort by that type)
+                National Fitzpatrick Spectrum (Tap a tile below to sort)
               </span>
               <span className="text-amber-300/90 font-medium">{barHint}</span>
             </div>
@@ -577,9 +579,9 @@ export function FitzpatrickAtlas() {
         </section>
 
         {/* Interactive Filter, Search, Sort & View Controls Bar */}
-        <section className="sticky top-[128px] z-30 rounded-2xl bg-slate-900/80 border border-white/15 p-3.5 sm:p-4 backdrop-blur-2xl shadow-xl shadow-black/30">
-          <div className="flex flex-col lg:flex-row gap-3.5 lg:items-center lg:justify-between">
-            <div className="relative flex-1 max-w-md">
+        <section className="sticky top-2 md:top-[138px] z-30 rounded-2xl bg-slate-900/85 border border-white/15 p-3 sm:p-4 backdrop-blur-2xl shadow-xl shadow-black/30">
+          <div className="flex flex-col lg:flex-row gap-2.5 sm:gap-3.5 lg:items-center lg:justify-between">
+            <div className="relative flex-1 lg:max-w-md">
               <svg
                 className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                 fill="none"
@@ -598,15 +600,15 @@ export function FitzpatrickAtlas() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={country.searchPlaceholder}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400/50 transition"
+                className="w-full pl-10 pr-4 py-2.5 min-h-[42px] rounded-xl bg-white/[0.06] border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400/50 transition"
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
               <select
                 value={entityFilter}
                 onChange={(e) => setEntityFilter(e.target.value)}
-                className="px-3 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-xs sm:text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-400/50 cursor-pointer"
+                className="flex-1 sm:flex-initial min-w-[120px] px-3 py-2 min-h-[40px] rounded-xl bg-slate-950/80 border border-white/10 text-xs sm:text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-400/50 cursor-pointer"
               >
                 <option value="all">All ({country.data.length})</option>
                 {entityTypes.map(([typeName, count]) => (
@@ -619,10 +621,10 @@ export function FitzpatrickAtlas() {
               <select
                 value={sort}
                 onChange={(e) => handleSortChange(e.target.value as SortOption)}
-                className="px-3 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-xs sm:text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-400/50 cursor-pointer"
+                className="flex-1 sm:flex-initial min-w-[140px] px-3 py-2 min-h-[40px] rounded-xl bg-slate-950/80 border border-white/10 text-xs sm:text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-400/50 cursor-pointer"
               >
-                <option value="pop-desc">Sort: Population (High → Low)</option>
-                <option value="pop-asc">Sort: Population (Low → High)</option>
+                <option value="pop-desc">Sort: Pop. (High → Low)</option>
+                <option value="pop-asc">Sort: Pop. (Low → High)</option>
                 <option value="name-asc">Sort: Name (A → Z)</option>
                 <option value="fitz-0">Highest Type I (%)</option>
                 <option value="fitz-1">Highest Type II (%)</option>
@@ -632,12 +634,12 @@ export function FitzpatrickAtlas() {
                 <option value="fitz-5">Highest Type VI (%)</option>
               </select>
 
-              <div className="inline-flex rounded-xl bg-slate-950/80 p-1 border border-white/10">
+              <div className="inline-flex rounded-xl bg-slate-950/80 p-1 border border-white/10 shrink-0">
                 <button
                   type="button"
                   title="Glossy Tiles View"
                   onClick={() => setView('grid')}
-                  className={`px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer ${
                     view === 'grid'
                       ? 'font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30'
                       : 'font-medium text-slate-400 hover:text-white'
@@ -650,13 +652,13 @@ export function FitzpatrickAtlas() {
                       d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
                     />
                   </svg>
-                  <span className="hidden sm:inline">Tiles</span>
+                  <span>Tiles</span>
                 </button>
                 <button
                   type="button"
                   title="Full Data Table View"
                   onClick={() => setView('table')}
-                  className={`px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer ${
                     view === 'table'
                       ? 'font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30'
                       : 'font-medium text-slate-400 hover:text-white'
@@ -669,14 +671,14 @@ export function FitzpatrickAtlas() {
                       d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
                     />
                   </svg>
-                  <span className="hidden sm:inline">Table</span>
+                  <span>Table</span>
                 </button>
               </div>
             </div>
           </div>
 
           {/* Region Filter Pills */}
-          <div className="flex items-center gap-2 mt-3.5 pt-3 border-t border-white/10 overflow-x-auto pb-1">
+          <div className="flex items-center gap-2 mt-3 pt-2.5 border-t border-white/10 overflow-x-auto no-scrollbar snap-x pb-0.5">
             {['All', ...country.regions].map((reg) => {
               const isActive = region === reg;
               const count =
@@ -688,7 +690,7 @@ export function FitzpatrickAtlas() {
                   key={reg}
                   type="button"
                   onClick={() => setRegion(reg)}
-                  className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
+                  className={`snap-start shrink-0 px-3 py-1.5 min-h-[34px] rounded-xl text-xs font-medium border transition cursor-pointer ${
                     isActive
                       ? 'bg-amber-500/20 text-amber-200 border-amber-400/40 font-semibold'
                       : 'bg-white/[0.04] text-slate-300 border-white/10 hover:bg-white/[0.1] hover:text-white'
@@ -728,14 +730,14 @@ export function FitzpatrickAtlas() {
             </button>
           </div>
         ) : view === 'grid' ? (
-          <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
             {filteredData.map((item, idx) => {
               const domMeta = FITZ_META[item.domIdx];
               return (
                 <article
                   key={item.id}
                   onClick={() => setDetailDivision(item)}
-                  className="group relative rounded-3xl bg-gradient-to-br from-white/[0.07] via-white/[0.03] to-transparent border border-white/10 hover:border-amber-400/40 p-5 backdrop-blur-xl shadow-xl hover:shadow-2xl hover:shadow-amber-950/30 transition-all duration-300 hover:-translate-y-1 cursor-pointer overflow-hidden animate-fadeUp"
+                  className="group relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-white/[0.07] via-white/[0.03] to-transparent border border-white/10 hover:border-amber-400/40 p-4 sm:p-5 backdrop-blur-xl shadow-xl hover:shadow-2xl hover:shadow-amber-950/30 transition-all duration-300 hover:-translate-y-1 cursor-pointer overflow-hidden animate-fadeUp"
                   style={{ animationDelay: `${Math.min(idx * 25, 300)}ms` }}
                 >
                   <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:via-amber-300/60 transition" />
@@ -782,7 +784,7 @@ export function FitzpatrickAtlas() {
                   </div>
 
                   {/* 6-Type Breakdown Mini Grid */}
-                  <div className="grid grid-cols-3 gap-2 mb-3.5">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3.5">
                     {FITZ_META.map((f, i) => {
                       const isDom = i === item.domIdx;
                       const isHL = highlightIdx === i;
@@ -837,12 +839,17 @@ export function FitzpatrickAtlas() {
             })}
           </section>
         ) : (
-          <section className="rounded-3xl bg-white/[0.04] border border-white/10 backdrop-blur-xl shadow-2xl overflow-hidden">
+          <section className="rounded-2xl sm:rounded-3xl bg-white/[0.04] border border-white/10 backdrop-blur-xl shadow-2xl overflow-hidden">
+            <div className="sm:hidden px-3.5 py-2 border-b border-white/10 text-[11px] text-amber-300/90 bg-slate-900/60 flex items-center justify-between">
+              <span>← Swipe table horizontally to compare Types I–VI →</span>
+            </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse min-w-[960px]">
+              <table className="w-full text-left border-collapse min-w-[920px]">
                 <thead>
                   <tr className="border-b border-white/10 bg-slate-900/70 text-[11px] uppercase tracking-wider text-slate-400">
-                    <th className="py-3.5 px-4 font-semibold">{country.unitLabel}</th>
+                    <th className="sticky left-0 z-10 bg-slate-900/95 backdrop-blur-md py-3.5 px-3.5 sm:px-4 font-semibold border-r border-white/10 sm:border-r-0">
+                      {country.unitLabel}
+                    </th>
                     <th className="py-3.5 px-3 font-semibold text-right">2026 Pop.</th>
                     {FITZ_META.map((f, i) => (
                       <th key={f.id} className="py-3.5 px-3 font-semibold text-right">
@@ -859,9 +866,9 @@ export function FitzpatrickAtlas() {
                 <tbody className="divide-y divide-white/[0.06] text-xs sm:text-sm">
                   {filteredData.map((item) => (
                     <tr key={item.id} className="hover:bg-white/[0.04] transition">
-                      <td className="py-3 px-4">
-                        <div className="font-semibold text-white">{item.name}</div>
-                        <div className="text-[11px] text-slate-400">
+                      <td className="sticky left-0 z-10 bg-slate-950/95 backdrop-blur-md py-3 px-3.5 sm:px-4 border-r border-white/10 sm:border-r-0 max-w-[160px] sm:max-w-none">
+                        <div className="font-semibold text-white truncate">{item.name}</div>
+                        <div className="text-[11px] text-slate-400 truncate">
                           {item.region} • {item.type}
                         </div>
                       </td>
@@ -928,7 +935,7 @@ export function FitzpatrickAtlas() {
       <MethodologyModal open={methodologyOpen} onClose={() => setMethodologyOpen(false)} />
 
       {/* Floating Toast Notifications */}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none">
+      <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 z-50 flex flex-col items-center sm:items-end gap-2 pointer-events-none">
         {toasts.map((toast) => {
           const accent =
             toast.type === 'success'

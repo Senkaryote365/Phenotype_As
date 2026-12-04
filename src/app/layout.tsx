@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 
@@ -6,6 +6,13 @@ export const metadata: Metadata = {
   title: 'Asia Fitzpatrick Phototype Atlas • 2026 Population Estimates',
   description:
     'Interactive state and province population distribution across Fitzpatrick skin types I–VI for 2026.',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#020617',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -19,7 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           rel="stylesheet"
         />
       </head>
-      <body className="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden min-h-screen relative">
+      <body className="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 overflow-x-clip min-h-screen relative">
         {children}
       </body>
     </html>

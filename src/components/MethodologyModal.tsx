@@ -10,12 +10,12 @@ export function MethodologyModal({ open, onClose }: MethodologyModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-2 sm:p-4 bg-slate-950/80 backdrop-blur-md"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-slate-900/95 border border-white/15 shadow-2xl p-6 sm:p-8 animate-scaleIn">
+      <div className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl sm:rounded-3xl bg-slate-900/95 border border-white/15 shadow-2xl p-4 sm:p-8 animate-scaleIn">
         <div className="flex items-center justify-between gap-4 mb-5">
           <h3 className="text-xl font-extrabold text-white">Methodology &amp; Data Disclaimer</h3>
           <button
